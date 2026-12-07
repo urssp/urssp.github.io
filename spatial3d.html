@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHYAM SUNDAR | 3D Motion Portfolio</title>
+    <link rel="stylesheet" href="spatial3d.css">
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Interactive 3D Particle & Depth Canvas -->
+    <canvas id="bg3dCanvas"></canvas>
+    <!-- Cursor Spotlight Glow -->
+    <div class="spatial-glow" id="spatialGlow"></div>
+
+    <!-- Header -->
+    <header class="hud-header">
+        <div class="container hud-bar">
+            <a href="#home" class="hud-brand">SHYAM SUNDAR</a>
+            
+            <div class="hud-controls">
+                <button class="hud-icon-btn" id="themeToggle" aria-label="Toggle Theme" title="Switch Light/Dark Mode">
+                    <i class="ri-sun-line" id="themeIcon"></i>
+                </button>
+                <a href="#contact" class="hud-cta">Contact Us</a>
+                <button class="hud-icon-btn" id="menuBtn" aria-label="Open Menu">
+                    <i class="ri-apps-2-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3D Spatial Menu Drawer -->
+    <div class="spatial-menu" id="spatialMenu">
+        <button class="spatial-close" id="closeMenuBtn"><i class="ri-close-line"></i></button>
+        <div class="spatial-menu-inner">
+            <span class="hud-tag">NAVIGATION MATRIX</span>
+            <nav class="spatial-links">
+                <a href="#home" class="sp-link" data-index="01">Home</a>
+                <a href="#skills" class="sp-link" data-index="02">Skills & Stack</a>
+                <a href="#education" class="sp-link" data-index="03">Education Track</a>
+                <a href="#projects" class="sp-link" data-index="04">AI Tools & Work</a>
+                <a href="#contact" class="sp-link" data-index="05">Contact</a>
+            </nav>
+            <a href="https://www.google.com/maps/search/?api=1&query=Dildarnagar,+Ghazipur,+Uttar+Pradesh" target="_blank" rel="noopener noreferrer" class="spatial-map">
+                <i class="ri-map-pin-2-fill"></i> Dildarnagar, Ghazipur (UP) — Open Google Maps
+            </a>
+        </div>
+    </div>
+
+    <main>
+        <!-- HERO SECTION (3D Perspective Stage & Vortex Flip About Me) -->
+        <section id="home" class="hero-3d-section">
+            <div class="container perspective-viewport">
+                
+                <!-- 3D Interactive Stage -->
+                <div class="hero-3d-stage" id="hero3dStage">
+                    <div class="hero-3d-left">
+                        <span class="fancy-hey-3d">HEY I'M</span>
+                        <h1 class="hero-3d-title">Shyam Sundar<br><span class="neon-gradient">Prajapati</span></h1>
+                        <p class="hero-3d-bio">
+                            A dedicated diploma student and curious learner — quietly building skills, exploring technology, and taking small steps every day toward something meaningful.
+                        </p>
+                        <div class="hero-3d-btns">
+                            <button class="btn-3d-primary" id="openAbout3D">
+                                <span>About Me</span>
+                                <i class="ri-3d-cube-sphere-line"></i>
+                            </button>
+                            <a href="#projects" class="btn-3d-secondary">Explore AI Tools</a>
+                        </div>
+                    </div>
+
+                    <div class="hero-3d-right">
+                        <div class="floating-3d-rig" id="floatingRig">
+                            <div class="orbit-ring ring-1"></div>
+                            <div class="orbit-ring ring-2"></div>
+                            <img src="avtar.jpg" alt="Shyam Sundar Prajapati" class="photo-3d" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80'">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Flipped About Me Card -->
+                <div class="about-3d-card" id="about3dCard">
+                    <button class="close-3d-about" id="closeAbout3D" title="Return">
+                        <i class="ri-close-line"></i>
+                    </button>
+                    <span class="hud-tag">PERSONAL PROFILE • 3D VIEW</span>
+                    <h2>Driven by Curiosity & Daily Discipline</h2>
+                    <p>
+                        I am a diploma student who believes that big achievements start with small, consistent efforts. Even without extraordinary beginnings, I stay committed to learning new technologies every single day.
+                    </p>
+                    <p>
+                        Living away from my hometown Dildarnagar to pursue my studies in Chandauli (40 km away) has taught me independence, focus, and patience. Whether it is understanding basic programming concepts or building useful web tools with AI, I enjoy turning curiosity into practical skills.
+                    </p>
+                    <p>
+                        My goal is simple: keep improving, stay grounded, and work hard until my work speaks for itself.
+                    </p>
+                    <div class="about-3d-locs">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Dildarnagar,+Ghazipur,+Uttar+Pradesh" target="_blank" rel="noopener noreferrer">
+                            <i class="ri-map-pin-line"></i> Hometown: Dildarnagar, Ghazipur
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Chandauli,+Uttar+Pradesh" target="_blank" rel="noopener noreferrer">
+                            <i class="ri-building-4-line"></i> Studying in: Chandauli, UP
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SKILLS SECTION (3D Gyroscopic Tilt Cards) -->
+        <section id="skills" class="section-3d">
+            <div class="container">
+                <div class="head-3d">
+                    <span class="hud-tag">CAPABILITIES</span>
+                    <h2>Skills & Current Learning</h2>
+                </div>
+
+                <div class="grid-3d-skills">
+                    <div class="card-3d tilt-item">
+                        <div class="glare"></div>
+                        <div class="icon-3d"><i class="ri-html5-line"></i></div>
+                        <h3>HTML5 & CSS3</h3>
+                        <p>Structuring clean web layouts and crafting modern, responsive designs.</p>
+                        <span class="tag-pill">Foundation</span>
+                    </div>
+
+                    <div class="card-3d tilt-item">
+                        <div class="glare"></div>
+                        <div class="icon-3d"><i class="ri-javascript-line"></i></div>
+                        <h3>JavaScript Basics</h3>
+                        <p>Adding interactivity, 3D motion logic, and dynamic animations to pages.</p>
+                        <span class="tag-pill pulse">Learning</span>
+                    </div>
+
+                    <div class="card-3d tilt-item">
+                        <div class="glare"></div>
+                        <div class="icon-3d"><i class="ri-code-s-slash-line"></i></div>
+                        <h3>C Programming</h3>
+                        <p>Building strong programming fundamentals, loops, and logical problem-solving.</p>
+                        <span class="tag-pill pulse">Learning</span>
+                    </div>
+
+                    <div class="card-3d tilt-item">
+                        <div class="glare"></div>
+                        <div class="icon-3d"><i class="ri-robot-2-line"></i></div>
+                        <h3>AI App Prototyping</h3>
+                        <p>Creating functional mini-tools and web utilities using AI Studio.</p>
+                        <span class="tag-pill active">Active</span>
+                    </div>
+
+                    <div class="card-3d tilt-item">
+                        <div class="glare"></div>
+                        <div class="icon-3d"><i class="ri-computer-line"></i></div>
+                        <h3>ADCA & Office Suite</h3>
+                        <p>Certified proficiency in computer fundamentals, documentation, and digital tools.</p>
+                        <span class="tag-pill">Certified</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EDUCATION TRACK (Interactive Nodes + 3D Perspective Swing Card) -->
+        <section id="education" class="section-3d">
+            <div class="container">
+                <div class="head-3d">
+                    <span class="hud-tag">ACADEMIC TIMELINE</span>
+                    <h2>Education Track</h2>
+                    <p class="hint-3d">Hover or tap any milestone node to swing open details in 3D</p>
+                </div>
+
+                <div class="edu-3d-wrapper">
+                    <div class="edu-3d-track">
+                        <div class="energy-line"></div>
+
+                        <div class="node-3d active" data-edu="edu3d-10">
+                            <div class="node-orb"></div>
+                            <div>
+                                <span class="node-yr">2022</span>
+                                <h4>10th (High School)</h4>
+                            </div>
+                        </div>
+
+                        <div class="node-3d" data-edu="edu3d-12">
+                            <div class="node-orb"></div>
+                            <div>
+                                <span class="node-yr">2025</span>
+                                <h4>12th (Intermediate)</h4>
+                            </div>
+                        </div>
+
+                        <div class="node-3d" data-edu="edu3d-adca">
+                            <div class="node-orb"></div>
+                            <div>
+                                <span class="node-yr">2025</span>
+                                <h4>ADCA Diploma</h4>
+                            </div>
+                        </div>
+
+                        <div class="node-3d" data-edu="edu3d-diploma">
+                            <div class="node-orb"></div>
+                            <div>
+                                <span class="node-yr">Pursuing</span>
+                                <h4>Engineering Diploma</h4>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="edu-3d-stage">
+                        <div class="edu-3d-panel active" id="edu3d-10">
+                            <div class="panel-top">
+                                <span class="board-chip">UP Board • 78%</span>
+                                <span>Completed 2022</span>
+                            </div>
+                            <h3>High School (Class 10th)</h3>
+                            <h4>Radha Krishn Gupt Adarsh Vidyalaya, Dildarnagar, Ghazipur (UP)</h4>
+                            <p>Completed matriculation from UP Board with 78% marks, establishing strong academic discipline and an early fascination with computers.</p>
+                        </div>
+
+                        <div class="edu-3d-panel" id="edu3d-12">
+                            <div class="panel-top">
+                                <span class="board-chip">UP Board (PCM) • 66%</span>
+                                <span>Completed 2025</span>
+                            </div>
+                            <h3>Intermediate (Class 12th - Science)</h3>
+                            <h4>Shri Hari Narayan Inter College, Nagsar, Ghazipur (UP)</h4>
+                            <p>Completed 10+2 with Physics, Chemistry, and Mathematics (PCM) from UP Board, sharpening analytical thinking and problem-solving skills.</p>
+                        </div>
+
+                        <div class="edu-3d-panel" id="edu3d-adca">
+                            <div class="panel-top">
+                                <span class="board-chip">1-Year Computer Course</span>
+                                <span>Completed 2025</span>
+                            </div>
+                            <h3>Advanced Diploma in Computer Applications (ADCA)</h3>
+                            <h4>NIMACT, Dildarnagar</h4>
+                            <p>Completed hands-on computer training covering fundamental software, office automation, and everyday digital operations.</p>
+                        </div>
+
+                        <div class="edu-3d-panel" id="edu3d-diploma">
+                            <div class="panel-top">
+                                <span class="board-chip">BTEUP • Technical Diploma</span>
+                                <span>2025 – Present</span>
+                            </div>
+                            <h3>Polytechnic Diploma (Computer Science & Engineering)</h3>
+                            <h4>Mahamaya Polytechnic of Information Technology (MMPIT), Chandauli</h4>
+                            <p>Currently pursuing technical diploma studies in Chandauli, focusing on computing fundamentals, programming, and real-world projects.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJECTS & AI SHOWCASE -->
+        <section id="projects" class="section-3d">
+            <div class="container">
+                <div class="head-3d-flex">
+                    <div>
+                        <span class="hud-tag">LABS & EXPERIMENTS</span>
+                        <h2>AI Tools & Upcoming Work</h2>
+                    </div>
+                    <a href="https://t.me/dumpkoder" target="_blank" rel="noopener noreferrer" class="btn-more-3d">
+                        <i class="ri-telegram-fill"></i> More Tools
+                    </a>
+                </div>
+
+                <div class="grid-3d-projects">
+                    <div class="proj-3d-card tilt-item">
+                        <div class="glare"></div>
+                        <div class="p3d-top">
+                            <span><i class="ri-sparkling-2-line"></i> AI STUDIO TOOL</span>
+                            <a href="https://t.me/dumpkoder" target="_blank"><i class="ri-arrow-right-up-line"></i></a>
+                        </div>
+                        <h3>AI Utility Web App #01</h3>
+                        <p>Interactive web utility built with AI Studio to simplify daily digital tasks with a responsive interface.</p>
+                        <div class="p3d-tags">
+                            <span>AI Studio</span>
+                            <span>Web App</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-3d-card tilt-item">
+                        <div class="glare"></div>
+                        <div class="p3d-top">
+                            <span><i class="ri-sparkling-2-line"></i> AI STUDIO TOOL</span>
+                            <a href="https://t.me/dumpkoder" target="_blank"><i class="ri-arrow-right-up-line"></i></a>
+                        </div>
+                        <h3>Smart Generator Tool #02</h3>
+                        <p>Lightweight browser tool crafted through prompt engineering and modern interactive styling.</p>
+                        <div class="p3d-tags">
+                            <span>HTML/JS</span>
+                            <span>AI Powered</span>
+                        </div>
+                    </div>
+
+                    <div class="proj-3d-card dashed-3d tilt-item">
+                        <div class="glare"></div>
+                        <div class="p3d-top">
+                            <span><i class="ri-loader-2-line"></i> UPCOMING PROJECT</span>
+                        </div>
+                        <h3>Future Web Application</h3>
+                        <p>Reserved space for upcoming full-featured projects currently in development.</p>
+                        <div class="p3d-tags">
+                            <span>In Progress</span>
+                            <span>2026</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section-3d">
+            <div class="container">
+                <div class="contact-3d-hub">
+                    <div class="c3d-left">
+                        <span class="hud-tag">COMMUNICATION</span>
+                        <h2>Let's Connect</h2>
+                        <p>Have a question, idea, or just want to say hello? Reach out directly via WhatsApp, Email, or social platforms.</p>
+
+                        <a href="https://www.google.com/maps/search/?api=1&query=Dildarnagar,+Ghazipur,+Uttar+Pradesh" target="_blank" rel="noopener noreferrer" class="gmap-3d-btn">
+                            <i class="ri-map-pin-2-fill"></i>
+                            <span>Dildarnagar, Ghazipur (UP)</span>
+                            <i class="ri-external-link-line"></i>
+                        </a>
+
+                        <div class="c3d-direct">
+                            <a href="https://wa.me/917084854335" target="_blank" class="c3d-pill">
+                                <i class="ri-whatsapp-fill wa"></i>
+                                <div>
+                                    <small>WhatsApp</small>
+                                    <span>+91 70848 54335</span>
+                                </div>
+                            </a>
+
+                            <a href="mailto:shyamsundarprajapatidln@gmail.com" class="c3d-pill">
+                                <i class="ri-mail-fill em"></i>
+                                <div>
+                                    <small>Email</small>
+                                    <span>shyamsundarprajapatidln@gmail.com</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="c3d-socials">
+                        <a href="https://t.me/UR_SSP" target="_blank" class="soc-3d-tile tilt-item">
+                            <i class="ri-telegram-fill"></i>
+                            <span>Telegram</span>
+                        </a>
+                        <a href="https://instagram.com/UR_SSP" target="_blank" class="soc-3d-tile tilt-item">
+                            <i class="ri-instagram-fill"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://github.com/URSSP" target="_blank" class="soc-3d-tile tilt-item">
+                            <i class="ri-github-fill"></i>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://facebook.com/URSSP" target="_blank" class="soc-3d-tile tilt-item">
+                            <i class="ri-facebook-circle-fill"></i>
+                            <span>Facebook</span>
+                        </a>
+                        <a href="https://snapchat.com/add/UR_SSP" target="_blank" class="soc-3d-tile tilt-item">
+                            <i class="ri-snapchat-fill"></i>
+                            <span>Snapchat</span>
+                        </a>
+                        <a href="https://t.me/dumpkoder" target="_blank" class="soc-3d-tile accent-3d tilt-item">
+                            <i class="ri-terminal-box-fill"></i>
+                            <span>Tools Channel</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Live Visitor Counter -->
+    <footer class="hud-footer">
+        <p>© 2026 Shyam Sundar Prajapati • Engineered with 3D Motion & Consistency</p>
+        <div class="visitor-counter-3d">
+            <i class="ri-eye-line"></i>
+            <span>Total Views: <strong id="visitCount">...</strong></span>
+        </div>
+    </footer>
+
+    <!-- Floating Back-to-Top & Feedback Trigger -->
+    <div class="floating-dock-3d">
+        <button class="fab-3d top-arrow-3d" id="scrollTopBtn" title="Back to Top" aria-label="Back to Top">
+            <i class="ri-arrow-up-line"></i>
+        </button>
+        <button class="fab-3d feedback-fab-3d" id="openFeedbackModal" title="Share Feedback">
+            <i class="ri-feedback-line"></i>
+            <span>Feedback</span>
+        </button>
+    </div>
+
+    <!-- Floating Feedback / Complaint Popup Modal -->
+    <div class="fb-modal-3d" id="feedbackModal">
+        <div class="fb-card-3d">
+            <div class="fb-head-3d">
+                <span>SHARE YOUR FEEDBACK / COMPLAINT</span>
+                <button type="button" class="fb-close-3d" id="closeFeedbackModal">
+                    <i class="ri-close-line"></i>
+                </button>
+            </div>
+            <form id="directMailForm" class="fb-form-3d">
+                <input type="hidden" name="access_key" value="80f36aeb-a106-43df-90dc-8347ccad90ac">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="4" placeholder="Message" required></textarea>
+                <button type="submit" class="fb-send-3d" id="mailSubmitBtn">
+                    <i class="ri-send-plane-fill"></i> Send Message
+                </button>
+                <p id="formStatus" class="fb-status-3d"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="spatial3d.js"></script>
+</body>
+</html>
