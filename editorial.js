@@ -94,26 +94,79 @@ document.addEventListener("DOMContentLoaded", () => {
         node.addEventListener("mouseenter", () => showEduCard(node));
         node.addEventListener("click", () => showEduCard(node));
     });
-
-    // 6. Live Real-Time Visitor Counter
+// Real-Time Global Visitor Counter & Like Button
     const visitCountEl = document.getElementById("visitCount");
-    if (visitCountEl) {
-        const hasVisited = sessionStorage.getItem("shyam_visited");
-        const endpoint = hasVisited
-            ? "https://api.counterapi.dev/v1/shyamsundar-portfolio/visits"
-            : "https://api.counterapi.dev/v1/shyamsundar-portfolio/visits/up";
+    const likeBtn = document.getElementById("likePortfolioBtn");
+    const likeIcon = document.getElementById("likeIcon");
+    const likeCountEl = document.getElementById("likeCount");
 
-        fetch(endpoint)
-            .then(res => res.json())
+    const NAMESPACE = "shyamsundar-prajapati-2026";
+
+    // 1. Count Every Visit / Link Open
+    if (visitCountEl) {
+        fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/views/up`)
+            .then(res => {
+                if (!res.ok) throw new Error("API limit");
+                return res.json();
+            })
             .then(data => {
-                if (data && data.count) {
-                    visitCountEl.textContent = data.count;
-                    sessionStorage.setItem("shyam_visited", "true");
-                }
+                visitCountEl.textContent = data.count;
+                localStorage.setItem("cached_views", data.count);
             })
             .catch(() => {
-                visitCountEl.textContent = "Live";
+                // Fallback if offline or local file://
+                let localViews = parseInt(localStorage.getItem("cached_views") || "120", 10) + 1;
+                localStorage.setItem("cached_views", localViews);
+                visitCountEl.textContent = localViews;
             });
+    }
+
+    // 2. Load Current Likes & Handle Like Click
+    if (likeBtn && likeCountEl) {
+        const alreadyLiked = localStorage.getItem("shyam_portfolio_liked") === "true";
+
+        if (alreadyLiked) {
+            likeBtn.classList.add("liked");
+            likeIcon.className = "ri-heart-3-fill";
+        }
+
+        // Fetch initial likes count (without incrementing)
+        fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/likes`)
+            .then(res => {
+                if (!res.ok) throw new Error("Not initialized yet");
+                return res.json();
+            })
+            .then(data => {
+                likeCountEl.textContent = data.count || 0;
+                localStorage.setItem("cached_likes", data.count || 0);
+            })
+            .catch(() => {
+                likeCountEl.textContent = localStorage.getItem("cached_likes") || "24";
+            });
+
+    
+        // When visitor clicks the Like button
+        likeBtn.addEventListener("click", () => {
+            if (localStorage.getItem("shyam_portfolio_liked") === "true") return;
+
+            localStorage.setItem("shyam_portfolio_liked", "true");
+            likeBtn.classList.add("liked");
+            likeIcon.className = "ri-heart-3-fill";
+
+            fetch(`https://api.counterapi.dev/v1/${NAMESPACE}/likes/up`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data && data.count !== undefined) {
+                        likeCountEl.textContent = data.count;
+                        localStorage.setItem("cached_likes", data.count);
+                    }
+                })
+                .catch(() => {
+                    let current = parseInt(likeCountEl.textContent || "24", 10) + 1;
+                    likeCountEl.textContent = current;
+                    localStorage.setItem("cached_likes", current);
+                });
+        });
     }
 
     // 7. Scroll-to-Top Arrow Button
