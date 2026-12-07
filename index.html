@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHYAM SUNDAR | Portfolio</title>
+    <style>
+        body {
+            background-color: #07090f;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: sans-serif;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+    </style>
+    <script>
+        // 50-50 Random Router between Swiss Editorial and 3D Spatial
+        const portfolioStyles = ["editorial.html", "spatial3d.html"];
+        const chosen = portfolioStyles[Math.floor(Math.random() * portfolioStyles.length)];
+        window.location.replace(chosen);
+    </script>
+</head>
+<body>
+    <p>Loading Portfolio...</p>
+</body>
+</html>
