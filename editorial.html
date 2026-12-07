@@ -389,13 +389,20 @@
         </section>
     </main>
 
-    <!-- Footer with Live Visitor Counter -->
+   <!-- Footer with Live Visitor Counter & Like Button -->
     <footer class="ed-footer">
         <div class="ed-container">
             <p>© 2026 Shyam Sundar Prajapati • Designed with clarity & consistency</p>
-            <div class="visitor-counter-badge">
-                <i class="ri-eye-line"></i>
-                <span>Total Views: <strong id="visitCount">...</strong></span>
+            <div class="live-stats-bar">
+                <div class="stat-pill">
+                    <i class="ri-eye-fill"></i>
+                    <span>Views: <strong id="visitCount">...</strong></span>
+                </div>
+
+                <button type="button" class="stat-pill like-btn" id="likePortfolioBtn" title="Like this Portfolio">
+                    <i class="ri-heart-3-line" id="likeIcon"></i>
+                    <span>Likes: <strong id="likeCount">...</strong></span>
+                </button>
             </div>
         </div>
     </footer>
